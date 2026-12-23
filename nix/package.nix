@@ -6,6 +6,7 @@
   blueprint-compiler,
   gtk4,
   libadwaita,
+  aws-lc,
 }:
 
 let
@@ -41,6 +42,8 @@ rustPlatform.buildRustPackage {
   buildInputs = [
     gtk4
     libadwaita
+    # nixpkgs makes aws-lc-sys link the system library instead of building its own.
+    aws-lc
   ];
 
   postInstall = ''
